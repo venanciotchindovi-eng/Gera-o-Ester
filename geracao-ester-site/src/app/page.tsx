@@ -10,13 +10,19 @@ export const revalidate = 60; // o conteúdo do painel aparece no site em até 6
 
 // Mostrados enquanto o painel não tiver slides publicados
 const fallbackSlides: Slide[] = [
-  { id: "f1", image: "/hero/lideranca.jpg", title: "Geração Ester",
+  { id: "f1", image: "/hero/lideranca.jpg", focus: "50% 20%", title: "Geração Ester",
     subtitle: "Edificar mulheres para melhor servirem a Deus, as suas famílias, igrejas e a sociedade.",
     buttonLabel: "Quero ser membro", buttonUrl: "#cadastro" },
-  { id: "f2", image: "/hero/danca.jpg", title: "Mulheres de várias igrejas, um só propósito",
-    subtitle: "Oração e amor ao próximo em movimento, de Angola para o mundo.",
+  { id: "f2", image: "/hero/oracao.jpg", focus: "50% 40%", title: "Uma comunidade que ora",
+    subtitle: "Mulheres de várias igrejas, unidas pelo espírito de oração.",
     buttonLabel: "Conhecer a Geração Ester", buttonUrl: "#sobre" },
-  { id: "f3", image: "/hero/abraco.jpg", title: "Formadas para servir",
+  { id: "f3", image: "/hero/danca.jpg", focus: "50% 50%", title: "Um só propósito, muitas igrejas",
+    subtitle: "Oração e amor ao próximo em movimento, de Angola para o mundo.",
+    buttonLabel: "Ver o que fazemos", buttonUrl: "#atividades" },
+  { id: "f4", image: "/hero/adoracao.jpg", focus: "50% 30%", title: "Fé em ação",
+    subtitle: "Oração e amor ao próximo colocados em prática.",
+    buttonLabel: "Como participar", buttonUrl: "#participar" },
+  { id: "f5", image: "/hero/abraco.jpg", focus: "50% 45%", title: "Formadas para servir",
     subtitle: "No centro de formação aprendemos para servir melhor nas igrejas, comunidades e lares.",
     buttonLabel: "Ver a formação", buttonUrl: "#formacao" },
 ];
@@ -70,9 +76,12 @@ export default async function Home() {
           </a>
           <Nav links={[
             { href: "#sobre", label: "Sobre" },
+            { href: "#atividades", label: "Atividades" },
             { href: "#formacao", label: "Formação" },
             ...(evs.length > 0 ? [{ href: "#eventos", label: "Eventos" }] : []),
             ...(imgs.length > 0 ? [{ href: "#galeria", label: "Galeria" }] : []),
+            { href: "#perguntas", label: "Perguntas" },
+            { href: "#contacto", label: "Contacto" },
           ]} />
         </div>
       </header>
@@ -92,17 +101,48 @@ export default async function Home() {
         )}
 
         <section id="sobre" className="block"><div className="wrap reveal">
-          <h2>Mulheres movidas pela oração e pelo amor ao próximo</h2>
-          <p className="lead">A Geração Ester reúne mulheres cristãs de várias igrejas, províncias e países, com um objetivo: edificar mulheres para melhor servirem a Deus, as suas famílias, igrejas e a sociedade.</p>
-          <div className="cards">
+          <div className="split">
+            <div>
+              <h2>Mulheres movidas pela oração e pelo amor ao próximo</h2>
+              <p className="lead">A Geração Ester reúne mulheres cristãs de várias igrejas e províncias de Angola, e também de países da Europa e da América, com um objetivo: edificar mulheres para melhor servirem a Deus, as suas famílias, igrejas e a sociedade.</p>
+              <a className="btn" href="#cadastro">Quero ser membro</a>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="photo" src="/img/abraco-cor.jpg" alt="" loading="lazy" />
+          </div>
+          <div className="cards pillars">
             {pillars.map((p) => (<article className="card" key={p.t}><h3>{p.t}</h3><p>{p.d}</p></article>))}
           </div>
         </div></section>
 
-        <section id="formacao" className="block soft"><div className="wrap reveal">
+        <section id="atividades" className="block soft"><div className="wrap reveal">
+          <h2>O que fazemos</h2>
+          <p className="lead">Vivemos a fé em comunidade, com encontros, formação e serviço.</p>
+          <div className="cards four">
+            {[
+              ["Oração", "Reunimo-nos em oração, movidas pelo mesmo espírito, mulheres de diversas igrejas."],
+              ["Amor ao próximo", "Servimos as nossas famílias, igrejas e comunidades."],
+              ["Conferências e fóruns", "Realizamos conferências e fóruns cristãos, como a Conferência Provincial do Namibe."],
+              ["Formação", "O nosso centro de formação tem aulas de diversas disciplinas para preparar mulheres a servir melhor."],
+            ].map(([t, d]) => (<article className="card accent" key={t}><h3>{t}</h3><p>{d}</p></article>))}
+          </div>
+        </div></section>
+
+        <section id="formacao" className="band dark"><div className="wrap reveal">
           <h2>Centro de formação</h2>
           <p className="lead">Aulas de diversas disciplinas para formar mulheres que servem melhor nas suas igrejas, comunidades e lares.</p>
-          <a className="btn" href="#cadastro">Quero fazer parte</a>
+          <a className="btn light" href="#cadastro">Quero fazer parte</a>
+        </div></section>
+
+        <section id="participar" className="block"><div className="wrap reveal">
+          <h2>Como participar</h2>
+          <ol className="steps">
+            {[
+              ["Preenche o cadastro", "Usa o formulário no fim desta página."],
+              ["A equipa analisa", "A nossa equipa analisa o teu pedido."],
+              ["Entras na comunidade", "Depois de aprovada, passas a fazer parte da Geração Ester."],
+            ].map(([t, d]) => (<li key={t}><h3>{t}</h3><p>{d}</p></li>))}
+          </ol>
         </div></section>
 
         {evs.length > 0 && (
@@ -131,6 +171,17 @@ export default async function Home() {
           </div></section>
         )}
 
+        <section id="perguntas" className="block soft"><div className="wrap narrow reveal">
+          <h2>Perguntas frequentes</h2>
+          {[
+            ["Quem pode fazer parte?", "Mulheres cristãs que se identificam com o nosso propósito."],
+            ["Preciso de ser de uma igreja específica?", "Não. A comunidade reúne mulheres de diversas igrejas."],
+            ["Posso participar se viver fora de Angola?", "Sim. Já fazem parte mulheres de países da Europa e da América. No cadastro escolhes o teu país."],
+            ["Como funciona o cadastro?", "Preenches o formulário no fim desta página, aceitas o tratamento dos teus dados e a nossa equipa analisa o pedido."],
+            ["Como funciona o centro de formação?", "É um espaço de aulas em diversas disciplinas para formar mulheres a servir melhor. Segue este site e as nossas redes para saberes das novidades."],
+          ].map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
+        </div></section>
+
         <section id="cadastro" className="block"><div className="wrap narrow reveal">
           <h2>Quero ser membro</h2>
           <p className="lead">Preenche o formulário. A nossa equipa analisa o teu pedido e confirma a tua entrada.</p>
@@ -138,10 +189,10 @@ export default async function Home() {
         </div></section>
       </main>
 
-      <footer className="dark">
+      <footer id="contacto" className="dark">
         <div className="wrap foot">
           <div>
-            <p className="brand">Geração Ester</p>
+            <h2 className="foot-title">Contacto</h2>
             <p>{cfg.tagline ?? "Edificar mulheres para melhor servirem a Deus."}</p>
           </div>
           <ul className="contacts">

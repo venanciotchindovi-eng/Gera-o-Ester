@@ -14,7 +14,7 @@ export default function Counters({ items }: { items: { label: string; value: num
       io.disconnect();
       const t0 = performance.now();
       const tick = (t: number) => {
-        const k = Math.min((t - t0) / 1400, 1);
+        const k = Math.min((t - t0) / 1000, 1);
         setP(1 - Math.pow(1 - k, 3));
         if (k < 1) requestAnimationFrame(tick);
       };

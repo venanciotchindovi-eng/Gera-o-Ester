@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 export type Slide = {
   id: string; image: string; title: string;
-  subtitle?: string | null; buttonLabel?: string | null; buttonUrl?: string | null;
+  focus?: string; subtitle?: string | null; buttonLabel?: string | null; buttonUrl?: string | null;
 };
 
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
@@ -55,7 +55,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <div key={s.id} className={`slide${k === i ? " active" : ""}`} role="group"
                aria-roledescription="slide" aria-label={`${k + 1} de ${n}`} aria-hidden={k !== i}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.image} alt="" loading={k === 0 ? "eager" : "lazy"} />
+            <img src={s.image} alt="" style={{ objectPosition: s.focus ?? "50% 25%" }} loading={k === 0 ? "eager" : "lazy"} />
             <div className="slide-text">
               <div className="wrap">
                 <h2>{s.title}</h2>
