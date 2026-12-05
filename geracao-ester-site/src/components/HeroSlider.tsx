@@ -8,36 +8,22 @@ export type Slide = {
 
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
   const [i, setI] = useState(0);
-  const [hold, setHold] = useState(false);     // rato ou foco sobre o hero
   const [stopped, setStopped] = useState(false); // botão pausar
-  const [reduced, setReduced] = useState(false);
   const startX = useRef<number | null>(null);
   const n = slides.length;
   const go = (k: number) => setI((k + n) % n);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const h = () => setReduced(mq.matches);
-    mq.addEventListener("change", h);
-    return () => mq.removeEventListener("change", h);
-  }, []);
-
-  useEffect(() => {
-    if (hold || stopped || reduced || n < 2) return;
+    if (stopped || n < 2) return; // automático; só o botão Pausar o interrompe
     const t = setInterval(() => setI((x) => (x + 1) % n), 6000);
     return () => clearInterval(t);
-  }, [hold, stopped, reduced, n, i]);
+  }, [stopped, n, i]);
 
   return (
     <section
       className="hero"
       aria-roledescription="carousel"
       aria-label="Destaques"
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") go(i - 1);
         if (e.key === "ArrowRight") go(i + 1);
@@ -50,7 +36,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         startX.current = null;
       }}
     >
-      <div aria-live={hold || stopped ? "polite" : "off"}>
+      <div aria-live={stopped ? "polite" : "off"}>
         {slides.map((s, k) => (
           <div key={s.id} className={`slide${k === i ? " active" : ""}`} role="group"
                aria-roledescription="slide" aria-label={`${k + 1} de ${n}`} aria-hidden={k !== i}>
